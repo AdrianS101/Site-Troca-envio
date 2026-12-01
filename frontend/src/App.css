@@ -159,27 +159,35 @@ summary:focus-visible,
 }
 
 /* ---------- Abertura: apresentação do locker ---------- */
+.hero-showcase {
+    --list-fs: 17px;
+    --list-gap: 22px;
+}
 .locker-stage {
-    --stage-h: 480px;
-    --locker-h: 330px;
+    --stage-h: 380px;
+    --locker-h: 300px;
     --locker-w: calc(var(--locker-h) * 0.4598);
-    --cx: 64%;
-    --base-y: 34px;
-    --gap: calc(var(--locker-w) / 2 + 14px);
+    --cx: 67%;
+    --base-y: 30px;
     position: relative;
     height: var(--stage-h);
 }
 @media (max-width: 379px) {
-    .locker-stage { --locker-h: 290px; --cx: 66%; }
+    .hero-showcase { --list-fs: 15px; --list-gap: 20px; }
+    .locker-stage { --stage-h: 340px; --locker-h: 260px; --cx: 68%; }
 }
 @media (min-width: 640px) {
-    .locker-stage { --stage-h: 600px; --locker-h: 520px; --cx: 50%; --base-y: 40px; --gap: calc(var(--locker-w) / 2 + 20px); }
+    .hero-showcase { --list-fs: 22px; --list-gap: 34px; }
+    .locker-stage { --stage-h: 520px; --locker-h: 460px; --cx: 63%; --base-y: 40px; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
-    .locker-stage { --stage-h: 560px; --locker-h: 400px; --cx: 64%; --gap: calc(var(--locker-w) / 2 + 18px); }
+    .hero-showcase { --list-fs: 19px; --list-gap: 28px; }
+    .locker-stage { --stage-h: 470px; --locker-h: 400px; --cx: 66%; }
 }
 @media (min-width: 1280px) {
-    .locker-stage { --stage-h: 600px; --locker-h: 500px; --gap: calc(var(--locker-w) / 2 + 16px); }
+    /* Afasta a apresentação do título principal */
+    .hero-showcase { --list-fs: 22px; --list-gap: 34px; padding-left: 40px; }
+    .locker-stage { --stage-h: 540px; --locker-h: 470px; --cx: 66%; }
 }
 
 /* Brilho verde atrás do locker */
@@ -300,144 +308,105 @@ summary:focus-visible,
     opacity: 0;
 }
 
-/* Balões de conversa */
-.locker-bubbles { list-style: none; margin: 0; padding: 0; }
-.hero-bubble {
-    position: absolute;
-    z-index: 3;
-    max-width: calc(var(--cx) - var(--gap));
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.3;
-}
-.hero-bubble-card {
-    position: relative;
-    display: block;
-    padding: 9px 12px;
-    border-radius: 16px;
-    background: linear-gradient(180deg, #FFFFFF 0%, #F4F7F6 100%);
-    color: #0D2847;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 2px 4px rgba(13, 40, 71, 0.18),
-        0 12px 24px -10px rgba(0, 0, 0, 0.45),
-        0 28px 48px -24px rgba(0, 0, 0, 0.5);
-}
-.hero-bubble-card::after {
-    content: "";
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    background: #F8FAF9;
-    transform: rotate(45deg);
-    border-radius: 2px;
-}
-.hero-bubble-content { display: flex; align-items: center; gap: 8px; }
-.hero-bubble-text { text-wrap: balance; }
-.hero-bubble-icon {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 9999px;
-    background: rgba(24, 184, 121, 0.16);
-    color: #0B7A4F;
-}
-.hero-bubble-dots { display: none; }
-
-/* Balão principal: verde com texto branco */
-.hero-bubble--main { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
-.hero-bubble--main .hero-bubble-card {
-    padding: 12px 18px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #1CC283 0%, #0F9A63 100%);
+/* Título e frase da apresentação */
+.showcase-title {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     color: #FFFFFF;
-    text-shadow: 0 1px 2px rgba(6, 60, 38, 0.45);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        0 2px 6px rgba(6, 60, 38, 0.3),
-        0 16px 30px -12px rgba(24, 184, 121, 0.75),
-        0 30px 60px -24px rgba(0, 0, 0, 0.55);
+    text-wrap: balance;
 }
-.hero-bubble--main .hero-bubble-card::after { background: #14A86E; }
-
-/* Arranjo empilhado (celular e 1024–1279px): principal em cima, demais à esquerda */
-.hero-bubble--main {
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: max-content;
-    max-width: min(320px, 100%);
-    text-align: center;
+.showcase-tagline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 6px;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.85);
 }
-.hero-bubble--main .hero-bubble-card::after { left: 50%; bottom: -5px; margin-left: -6px; }
-.hero-bubble--envie, .hero-bubble--devolva, .hero-bubble--tempo {
-    right: calc(100% - var(--cx) + var(--gap));
-    width: max-content;
+.showcase-tagline-line {
+    flex-shrink: 0;
+    width: 40px;
+    height: 2px;
+    border-radius: 2px;
+    background: #18B879;
+    box-shadow: 0 0 10px rgba(24, 184, 121, 0.7);
 }
-.hero-bubble--envie { top: 34%; }
-.hero-bubble--devolva { top: 54%; }
-.hero-bubble--tempo { top: 74%; }
-.hero-bubble--envie .hero-bubble-card::after,
-.hero-bubble--devolva .hero-bubble-card::after,
-.hero-bubble--tempo .hero-bubble-card::after { right: -5px; top: 50%; margin-top: -6px; }
-
-@media (max-width: 379px) {
-    .hero-bubble { font-size: 12.5px; }
-    .hero-bubble-card { padding: 8px 10px; }
-    .hero-bubble-icon { display: none; }
-    .hero-bubble--main { font-size: 16px; }
-    .hero-bubble--main .hero-bubble-card { padding: 11px 14px; }
+@media (min-width: 640px) {
+    .showcase-title { font-size: 30px; }
+    .showcase-tagline { font-size: 18px; gap: 18px; }
+    .showcase-tagline-line { width: 64px; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
-    .hero-bubble { font-size: 14px; max-width: min(200px, calc(var(--cx) - var(--gap))); }
-    .hero-bubble--main { font-size: 18px; max-width: 340px; }
-    .hero-bubble--envie { top: 36%; }
-    .hero-bubble--devolva { top: 55%; }
-    .hero-bubble--tempo { top: 74%; }
+    .showcase-title { font-size: 25px; }
+    .showcase-tagline { font-size: 16px; }
 }
 
-/* Tablet (640–1023px) e desktop largo (1280px+): balões dos dois lados do locker */
-@media (min-width: 640px) and (max-width: 1023px), (min-width: 1280px) {
-    .hero-bubble { font-size: 14px; max-width: 210px; }
-    .hero-bubble-card { padding: 10px 14px; }
-    .hero-bubble--main {
-        top: 6%;
-        left: auto;
-        right: calc(100% - var(--cx) + var(--gap));
-        transform: none;
-        width: max-content;
-        max-width: 230px;
-        font-size: 19px;
-        text-align: left;
-    }
-    .hero-bubble--main .hero-bubble-card { padding: 14px 18px; border-radius: 20px; }
-    .hero-bubble--main .hero-bubble-card::after { left: auto; bottom: auto; right: -5px; top: 50%; margin: -6px 0 0; }
-    .hero-bubble--envie, .hero-bubble--tempo { right: auto; left: calc(var(--cx) + var(--gap)); }
-    .hero-bubble--envie .hero-bubble-card::after,
-    .hero-bubble--tempo .hero-bubble-card::after { right: auto; left: -5px; }
-    .hero-bubble--envie { top: 26%; }
-    .hero-bubble--devolva { top: 50%; }
-    .hero-bubble--tempo { top: 68%; }
+/* Envie / Devolva / Ganhe tempo */
+.stage-list {
+    position: absolute;
+    top: 7%;
+    left: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: var(--list-gap);
+    max-width: calc(var(--cx) - var(--locker-w) / 2 - 8px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--list-fs);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #FFFFFF;
 }
-@media (min-width: 1280px) {
-    .hero-bubble { max-width: 172px; }
-    .hero-bubble--main { max-width: 210px; font-size: 18px; }
+.stage-item { display: flex; align-items: center; gap: 0.6em; white-space: nowrap; }
+.stage-item-icon {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    width: 1.75em;
+    height: 1.75em;
+    color: #18B879;
+    filter: drop-shadow(0 0 6px rgba(24, 184, 121, 0.45));
 }
-/* Desloca locker e balões para a direita, afastando-os do texto principal */
-@media (min-width: 1280px) and (max-width: 1439px) {
-    .locker-stage { --cx: 55%; --locker-h: 470px; }
-    .hero-bubble { max-width: 156px; font-size: 13.5px; }
-    .hero-bubble--main { max-width: 190px; font-size: 17px; }
+.stage-item-icon svg { width: 100%; height: 100%; }
+.stage-item-icon::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgba(24, 184, 121, 0.55), transparent);
+    opacity: 0;
+    pointer-events: none;
 }
-@media (min-width: 1366px) and (max-width: 1439px) {
-    .locker-stage { --cx: 58%; }
+
+/* Caixa seguindo pelo trajeto verde até o locker */
+.stage-trail {
+    position: absolute;
+    left: calc(var(--cx) - var(--locker-w) * 1.45);
+    bottom: calc(var(--base-y) + var(--locker-h) * 0.08);
+    z-index: 3;
+    width: calc(var(--locker-w) * 1.27);
+    height: calc(var(--locker-w) * 0.65);
+    pointer-events: none;
 }
-@media (min-width: 1440px) {
-    .locker-stage { --cx: 61%; }
+.stage-trail-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.stage-box {
+    position: absolute;
+    left: -4%;
+    bottom: 54%;
+    width: 33%;
+    height: auto;
+    filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.45));
 }
+.trail-line, .trail-glow, .trail-chevrons { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trail-line { stroke: #2EE59A; stroke-width: 0.9; }
+.trail-glow { stroke: rgba(24, 184, 121, 0.5); stroke-width: 3.2; filter: blur(2px); }
+.trail-chevrons { stroke: #2EE59A; stroke-width: 1; }
+.trail-dot-core { fill: #FFFFFF; }
+.trail-dot-halo { fill: rgba(46, 229, 154, 0.35); filter: blur(1.5px); }
 
 /* ---------- Animações da abertura (só com movimento permitido) ---------- */
 @keyframes lockerEnter {
@@ -467,23 +436,39 @@ summary:focus-visible,
     15% { opacity: 0.95; }
     100% { opacity: 0; transform: translate3d(calc((var(--i) - 3.5) * 4px), calc(var(--locker-h) * -0.75), 0) scale(1.1); }
 }
-@keyframes bubblePop {
-    0% { opacity: 0; transform: translate3d(var(--from-x, 0), 14px, 0) scale(0.6); }
-    60% { opacity: 1; transform: translate3d(0, -3px, 0) scale(1.04); }
-    100% { opacity: 1; transform: none; }
-}
-@keyframes bubbleBob {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(0, -6px, 0); }
-}
-@keyframes dotsOut { to { opacity: 0; visibility: hidden; } }
-@keyframes contentIn {
-    from { opacity: 0; transform: translate3d(0, 4px, 0); }
+@keyframes showcaseUp {
+    from { opacity: 0; transform: translate3d(0, 14px, 0); }
     to { opacity: 1; transform: none; }
 }
-@keyframes dotBounce {
-    0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
-    40% { transform: translateY(-4px); opacity: 1; }
+/* Cada item pisca ao aparecer e depois fica fixo */
+@keyframes itemBlink {
+    0% { opacity: 0; transform: translate3d(-14px, 0, 0); }
+    22% { opacity: 1; transform: none; }
+    36% { opacity: 0.15; }
+    50% { opacity: 1; }
+    64% { opacity: 0.35; }
+    100% { opacity: 1; transform: none; }
+}
+@keyframes iconFlash {
+    0% { opacity: 0; transform: scale(0.6); }
+    35% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes trailDraw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+@keyframes boxIn {
+    from { opacity: 0; transform: translate3d(-24px, -16px, 0) rotate(-10deg) scale(0.85); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes boxFloat {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(0, -7px, 0) rotate(-2deg); }
+}
+@keyframes chevronPulse {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -494,40 +479,18 @@ summary:focus-visible,
     .locker-shine::before { animation: lockerShine 8s ease-in-out 2.4s infinite; }
     .locker-particles span { animation: particleRise 5.5s ease-out infinite; animation-delay: calc(var(--i) * 0.7s + 1s); }
 
-    .motion-ok .hero-bubble-card {
-        transform-origin: var(--origin, 100% 50%);
+    .motion-ok .showcase-title { animation: showcaseUp 700ms cubic-bezier(.2, .8, .2, 1) 450ms backwards; }
+    .motion-ok .stage-item { animation: itemBlink 1100ms ease-out var(--d, 0ms) backwards; }
+    .motion-ok .stage-item-icon::after { animation: iconFlash 900ms ease-out calc(var(--d, 0ms) + 150ms) backwards; }
+    .motion-ok .stage-box {
         animation:
-            bubblePop 700ms cubic-bezier(.2, .9, .3, 1.2) var(--d, 0ms) both,
-            bubbleBob var(--bob, 5s) ease-in-out calc(var(--d, 0ms) + 1400ms) infinite;
+            boxIn 800ms cubic-bezier(.2, .8, .2, 1) 2.9s backwards,
+            boxFloat 4.2s ease-in-out 3.7s infinite;
     }
-    .motion-ok .hero-bubble-dots {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        animation: dotsOut 200ms ease calc(var(--d, 0ms) + 750ms) forwards;
-    }
-    .motion-ok .hero-bubble-dots i {
-        width: 6px;
-        height: 6px;
-        border-radius: 9999px;
-        background: currentColor;
-        animation: dotBounce 900ms ease-in-out infinite;
-    }
-    .motion-ok .hero-bubble-dots i:nth-child(2) { animation-delay: 150ms; }
-    .motion-ok .hero-bubble-dots i:nth-child(3) { animation-delay: 300ms; }
-    .motion-ok .hero-bubble-content { animation: contentIn 320ms ease calc(var(--d, 0ms) + 800ms) both; }
-
-    /* Origem da animação apontando para o locker */
-    .hero-bubble--main { --origin: 50% 100%; }
-    .hero-bubble--envie, .hero-bubble--devolva, .hero-bubble--tempo { --origin: 100% 50%; --from-x: 10px; }
-}
-@media (prefers-reduced-motion: no-preference) and (min-width: 640px) and (max-width: 1023px),
-       (prefers-reduced-motion: no-preference) and (min-width: 1280px) {
-    .hero-bubble--main { --origin: 100% 50%; --from-x: 10px; }
-    .hero-bubble--envie, .hero-bubble--tempo { --origin: 0% 50%; --from-x: -10px; }
+    .motion-ok .trail-line, .motion-ok .trail-glow { stroke-dasharray: 1; animation: trailDraw 1100ms ease-out 3.1s backwards; }
+    .motion-ok .trail-chevrons { animation: showcaseUp 400ms ease 3.8s backwards, chevronPulse 1.6s ease-in-out 4.2s infinite; }
+    .motion-ok .trail-chevrons--2 { animation-delay: 4s, 4.6s; }
+    .motion-ok .showcase-tagline { animation: showcaseUp 700ms ease 3.6s backwards; }
 }
 
 /* Quebras de linha equilibradas em títulos, botões e balões */

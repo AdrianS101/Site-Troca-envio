@@ -1,17 +1,19 @@
 import React, { useRef } from 'react';
-import { Building2, RotateCcw, Clock3 } from 'lucide-react';
+import { Package, RotateCcw, Clock3 } from 'lucide-react';
 import { AppButton, WhatsAppLink } from './site/Buttons';
 import { useReducedMotion } from '../hooks/useReveal';
 
-const BUBBLES = [
-  { id: 'main', text: 'A sua agência de envios chegou.', main: true },
-  { id: 'envie', text: 'Envie do seu condomínio.', icon: Building2 },
-  { id: 'devolva', text: 'Devolva com praticidade.', icon: RotateCcw },
-  { id: 'tempo', text: 'Mais tempo para você.', icon: Clock3 },
+const STEPS = [
+  { id: 'envie', text: 'Envie', icon: Package },
+  { id: 'devolva', text: 'Devolva', icon: RotateCcw },
+  { id: 'tempo', text: 'Ganhe tempo', icon: Clock3 },
 ];
 
-// Apresentação do locker: brilho verde, base luminosa, flutuação e balões em sequência.
-// Posições e animações em App.css (.locker-stage); tudo fica visível sem animação.
+// Trajeto da caixa até o locker (coordenadas em centésimos da largura do locker).
+const TRAIL = 'M34 27 C52 70 86 70 125 13';
+
+// Apresentação do locker: título, itens que piscam em sequência e caixa seguindo até o locker.
+// Posições e animações em App.css (.hero-showcase); sem movimento, tudo aparece parado.
 const LockerStage = () => {
   const tiltRef = useRef(null);
   const reduce = useReducedMotion();
@@ -28,58 +30,81 @@ const LockerStage = () => {
   const onLeave = () => { if (tiltRef.current) tiltRef.current.style.transform = ''; };
 
   return (
-    <div className="locker-stage hero-in mx-auto w-full min-w-0 max-w-2xl" style={{ '--hero-delay': '150ms' }} onMouseMove={onMove} onMouseLeave={onLeave}>
-      <div aria-hidden="true" className="locker-backlight" />
-      <div aria-hidden="true" className="locker-ring" />
-      <div aria-hidden="true" className="locker-particles">
-        {Array.from({ length: 8 }).map((_, i) => <span key={i} style={{ '--i': i }} />)}
-      </div>
-      <div aria-hidden="true" className="locker-base">
-        <span className="locker-base-glow" />
-        <span className="locker-base-ring" />
-        <span className="locker-base-shadow" />
-      </div>
+    <div className="hero-showcase hero-in mx-auto w-full min-w-0 max-w-2xl" style={{ '--hero-delay': '150ms' }}>
+      <p className="showcase-title">A sua agência de envios chegou.</p>
 
-      <div className="locker-figure">
-        <div ref={tiltRef} className="locker-tilt">
-          <div className="locker-float">
-            <span aria-hidden="true" className="locker-shine" />
-            <img
-              src="/locker-3d-560.webp"
-              srcSet="/locker-3d-360.webp 360w, /locker-3d-560.webp 560w"
-              sizes="(min-width: 640px) 250px, 160px"
-              width="560"
-              height="1218"
-              alt="Locker TROCAENVIO preto com a logo da marca e a assinatura “logística inteligente para sua rotina”"
-              fetchpriority="high"
-              decoding="async"
-              className="locker-img"
-            />
+      <div className="locker-stage" onMouseMove={onMove} onMouseLeave={onLeave}>
+        <div aria-hidden="true" className="locker-backlight" />
+        <div aria-hidden="true" className="locker-ring" />
+        <div aria-hidden="true" className="locker-particles">
+          {Array.from({ length: 8 }).map((_, i) => <span key={i} style={{ '--i': i }} />)}
+        </div>
+        <div aria-hidden="true" className="locker-base">
+          <span className="locker-base-glow" />
+          <span className="locker-base-ring" />
+          <span className="locker-base-shadow" />
+        </div>
+
+        <div className="locker-figure">
+          <div ref={tiltRef} className="locker-tilt">
+            <div className="locker-float">
+              <span aria-hidden="true" className="locker-shine" />
+              <img
+                src="/locker-3d-560.webp"
+                srcSet="/locker-3d-360.webp 360w, /locker-3d-560.webp 560w"
+                sizes="(min-width: 640px) 220px, 140px"
+                width="560"
+                height="1218"
+                alt="Locker TROCAENVIO preto com a logo da marca e a assinatura “logística inteligente para sua rotina”"
+                fetchpriority="high"
+                decoding="async"
+                className="locker-img"
+              />
+            </div>
           </div>
+        </div>
+
+        <ul className="stage-list" aria-label="Com a TROCAENVIO você">
+          {STEPS.map((s, i) => (
+            <li key={s.id} className="stage-item" style={{ '--d': `${1000 + i * 650}ms` }}>
+              <span className="stage-item-icon" aria-hidden="true">
+                <s.icon strokeWidth={1.75} />
+              </span>
+              <span>{s.text}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div aria-hidden="true" className="stage-trail">
+          <img src="/caixa-envio.webp" width="309" height="223" alt="" className="stage-box" decoding="async" />
+          <svg viewBox="0 0 127 65" preserveAspectRatio="xMidYMid meet" className="stage-trail-svg">
+            <path d={TRAIL} className="trail-glow" pathLength="1" />
+            <path id="hero-trail" d={TRAIL} className="trail-line" pathLength="1" />
+            <path d="M0-2.5L2.5 0 0 2.5M3.6-2.5L6.1 0 3.6 2.5" transform="translate(52 48.5) rotate(10)" className="trail-chevrons" />
+            <path d="M0-2.5L2.5 0 0 2.5M3.6-2.5L6.1 0 3.6 2.5" transform="translate(99 31) rotate(-42)" className="trail-chevrons trail-chevrons--2" />
+            {reduce ? (
+              <g className="trail-dot" transform="translate(71.6 57.5)">
+                <circle r="5" className="trail-dot-halo" />
+                <circle r="2.1" className="trail-dot-core" />
+              </g>
+            ) : (
+              <g className="trail-dot" opacity="0">
+                <circle r="5" className="trail-dot-halo" />
+                <circle r="2.1" className="trail-dot-core" />
+                <animateMotion dur="2.6s" begin="3.9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.45 0 0.55 1">
+                  <mpath href="#hero-trail" />
+                </animateMotion>
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="2.6s" begin="3.9s" repeatCount="indefinite" />
+              </g>
+            )}
+          </svg>
         </div>
       </div>
 
-      <ul className="locker-bubbles" aria-label="Destaques da TROCAENVIO">
-        {BUBBLES.map((b, i) => (
-          <li
-            key={b.id}
-            className={`hero-bubble hero-bubble--${b.id} ${b.main ? 'hero-bubble--main' : ''}`}
-            style={{ '--d': `${1000 + i * 700}ms`, '--bob': `${4.6 + i * 0.5}s` }}
-          >
-            <span className="hero-bubble-card">
-              <span className="hero-bubble-dots" aria-hidden="true"><i /><i /><i /></span>
-              <span className="hero-bubble-content">
-                {b.icon && (
-                  <span className="hero-bubble-icon" aria-hidden="true">
-                    <b.icon className="h-4 w-4" strokeWidth={2.25} />
-                  </span>
-                )}
-                <span className="hero-bubble-text">{b.text}</span>
-              </span>
-            </span>
-          </li>
-        ))}
-      </ul>
+      <p className="showcase-tagline">
+        <span aria-hidden="true" className="showcase-tagline-line" />
+        A logística segue. Sua rotina também.
+      </p>
     </div>
   );
 };
