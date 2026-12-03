@@ -7,7 +7,7 @@ Documento interno: não é publicado no site.
 | V1 | V2 |
 |---|---|
 | Header: Como Funciona, Diferenciais, Integrações, "Falar Conosco" (WhatsApp) | Header: Como funciona, Benefícios (#diferenciais), Integrações, Contato + "Acessar o app". WhatsApp segue no botão flutuante, no hero e na chamada final |
-| Hero: "Quem disse que precisa sair do condomínio para DEVOLVER ou ENVIAR sua encomenda?" | Substituído pelo título "Sua encomenda vai. Você fica." (pedido). A ideia de envio e devolução sem sair do condomínio está no texto de apoio e no título "Envio e devolução no condomínio", acima do locker. O selo do topo traz "A sua agência de envios chegou!" (pedido) |
+| Hero: "Quem disse que precisa sair do condomínio para DEVOLVER ou ENVIAR sua encomenda?" | Substituído pelo título "Sua encomenda vai. Você fica." (pedido). A ideia de envio e devolução sem sair do condomínio está no texto de apoio e no título "Envio e devolução no condomínio", acima do locker. O selo do topo traz "A SUA AGÊNCIA DE ENVIOS CHEGOU!!!" em maiúsculas (pedido) |
 | Hero: "E se isso estiver no 'quintal' de casa, sem filas, sem estacionamento e em poucos cliques." | Mantido como texto de apoio no hero |
 | Hero: "Quero a trocaenvio no meu condomínio" (WhatsApp) | Mantido como botão secundário (WhatsApp) |
 | Problemas: 4 cartões + "Sabemos que seu tempo é precioso…" | Mantidos com textos completos |
