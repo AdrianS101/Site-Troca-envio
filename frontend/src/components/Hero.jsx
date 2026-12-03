@@ -31,7 +31,7 @@ const LockerStage = () => {
 
   return (
     <div className="hero-showcase hero-in mx-auto w-full min-w-0 max-w-2xl" style={{ '--hero-delay': '150ms' }}>
-      <p className="showcase-title">A sua agência de envios chegou.</p>
+      <p className="showcase-title">Envio e devolução no condomínio</p>
 
       <div className="locker-stage" onMouseMove={onMove} onMouseLeave={onLeave}>
         <div aria-hidden="true" className="locker-backlight" />
@@ -130,11 +130,14 @@ const Hero = () => {
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pb-20 pt-10 sm:px-6 sm:pb-24 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:px-8 lg:pb-28 lg:pt-16">
         <div className="min-w-0 max-w-[640px] text-white">
           <p
-            className="hero-in mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.02em] text-brand-green min-[360px]:tracking-[0.06em] min-[400px]:text-[13px] min-[400px]:tracking-[0.1em] sm:tracking-[0.14em]"
+            className="hero-in mb-5 inline-flex items-center gap-2 rounded-full border border-brand-green/30 bg-white/10 px-3.5 py-2 text-[15px] min-[360px]:gap-2.5 min-[360px]:px-4 min-[360px]:text-[16px] font-bold leading-tight tracking-[-0.01em] text-brand-green shadow-[0_0_24px_-6px_rgba(24,184,121,0.55)] min-[380px]:text-[17px] sm:gap-3 sm:px-5 sm:py-2.5 sm:text-[20px] lg:text-[18px] xl:text-[21px]"
             style={{ '--hero-delay': '0ms' }}
           >
-            <span className="h-2 w-2 rounded-full bg-brand-green" aria-hidden="true" />
-            Envio e devolução no condomínio
+            <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+              <span className="eyebrow-ping absolute inset-0 rounded-full bg-brand-green" />
+              <span className="relative h-2.5 w-2.5 rounded-full bg-brand-green" />
+            </span>
+            A sua agência de envios chegou!
           </p>
           <h1
             id="hero-title"

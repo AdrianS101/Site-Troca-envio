@@ -493,6 +493,18 @@ summary:focus-visible,
     .motion-ok .showcase-tagline { animation: showcaseUp 700ms ease 3.6s backwards; }
 }
 
+/* Ponto pulsando no selo "A sua agência de envios chegou!" */
+@keyframes eyebrowPing {
+    0% { opacity: 0.75; transform: scale(1); }
+    75%, 100% { opacity: 0; transform: scale(2.4); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .eyebrow-ping { animation: eyebrowPing 1.8s cubic-bezier(0, 0, .2, 1) infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .eyebrow-ping { display: none; }
+}
+
 /* Quebras de linha equilibradas em títulos, botões e balões */
 h1, h2, h3, .btn-arrow { text-wrap: balance; }
 p { text-wrap: pretty; }
