@@ -7,7 +7,7 @@ Documento interno: não é publicado no site.
 | V1 | V2 |
 |---|---|
 | Header: Como Funciona, Diferenciais, Integrações, "Falar Conosco" (WhatsApp) | Header: Como funciona, Benefícios (#diferenciais), Integrações, Contato + "Acessar o app". WhatsApp segue no botão flutuante, no hero e na chamada final |
-| Hero: "Quem disse que precisa sair do condomínio para DEVOLVER ou ENVIAR sua encomenda?" | Substituído pelo título "Sua encomenda vai. Você fica." (pedido). A ideia de envio e devolução sem sair do condomínio está no texto de apoio e no selo "Envio e devolução no condomínio" |
+| Hero: "Quem disse que precisa sair do condomínio para DEVOLVER ou ENVIAR sua encomenda?" | Substituído pelo título "A sua agência de envios chegou!!!", com o selo "Sua encomenda vai. Você fica." acima (pedidos). A ideia de envio e devolução sem sair do condomínio está no texto de apoio e no título "Envio e devolução no condomínio", acima do locker. |
 | Hero: "E se isso estiver no 'quintal' de casa, sem filas, sem estacionamento e em poucos cliques." | Mantido como texto de apoio no hero |
 | Hero: "Quero a trocaenvio no meu condomínio" (WhatsApp) | Mantido como botão secundário (WhatsApp) |
 | Problemas: 4 cartões + "Sabemos que seu tempo é precioso…" | Mantidos com textos completos |
@@ -41,7 +41,7 @@ Em 08/10/2026 o cliente validou os indicadores (5h, 24/7, 0 filas), a avaliaçã
 
 ## Imagens usadas
 
-- **Hero**: apresentação do locker TROCAENVIO preto (imagem do equipamento enviada pelo cliente, com fundo transparente: `locker-3d-*.webp`), com brilho verde e base luminosa; acima, "A sua agência de envios chegou."; ao lado, Envie / Devolva / Ganhe tempo piscando em sequência; uma caixa (`caixa-envio.webp`, recortada da arte enviada pelo cliente) segue por um trajeto verde até o locker; abaixo, "A logística segue. Sua rotina também.".
+- **Hero**: apresentação do locker TROCAENVIO preto (imagem do equipamento enviada pelo cliente, com fundo transparente: `locker-3d-*.webp`), com brilho verde e base luminosa; acima, "Envio e devolução no condomínio"; ao lado, Envie / Devolva / Ganhe tempo piscando em sequência; uma caixa (`caixa-envio.webp`, recortada da arte enviada pelo cliente) segue por um trajeto verde até o locker; abaixo, "A logística segue. Sua rotina também.".
 - **"Sua logística resolvida"**: moradora no saguão (`locker-moradora.webp`).
 - **Bloco "tempo"**: `foto-locker-em-uso.jpg` da V1 (`locker-em-uso.webp`). A foto da mulher descansando da prévia não existe como arquivo separado.
 - **Seção do app**: captura original da tela de login do PWA enviada pelo cliente (`app-tela-login.webp`, 478×963).
