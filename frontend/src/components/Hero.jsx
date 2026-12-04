@@ -137,15 +137,14 @@ const Hero = () => {
               <span className="eyebrow-ping absolute inset-0 rounded-full bg-brand-green" />
               <span className="relative h-2.5 w-2.5 rounded-full bg-brand-green" />
             </span>
-            A sua agência de envios chegou!!!
+            Sua encomenda vai. Você fica.
           </p>
           <h1
             id="hero-title"
             className="hero-in text-[1.8rem] min-[360px]:text-[2.05rem] min-[380px]:text-[2.25rem] font-extrabold leading-[1.04] tracking-[-0.025em] sm:text-6xl lg:text-[2.9rem] xl:text-[4.1rem]"
             style={{ '--hero-delay': '80ms' }}
           >
-            <span className="whitespace-nowrap">Sua encomenda vai.</span>{' '}
-            <span className="block">Você fica.</span>
+            A sua agência de <span className="whitespace-nowrap">envios chegou!!!</span>
           </h1>
           <p
             className="hero-in mt-5 text-lg leading-relaxed text-white/90 sm:text-xl"
